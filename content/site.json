@@ -1,27 +1,127 @@
 {
-  "name": "Your Name",
-  "role": "Full-stack web developer",
-  "tagline": "I build fast, accessible web apps, from the database to the last pixel.",
-  "about": "This is your introduction. Say what you build, who you build it for, and what you care about when you do it.\n\nTwo short paragraphs are plenty. Edit this text in your content editor under Profile.",
+  "name": "Rayne",
+  "role": "Designer & Developer",
+  "tagline": "I design and build things for the web.",
+  "about": "",
   "location": "Your city",
   "email": "you@example.com",
-  "availability": "Open to new roles",
+  "availability": "Open to new projects",
   "github": "https://github.com/your-username",
   "linkedin": "https://www.linkedin.com/in/your-username",
   "resume": "/uploads/resume.pdf",
   "featured": "Sample: Shop dashboard",
   "siteUrl": "",
-  "warmLight": "#ffb454",
-  "coolLight": "#3cc7c0",
+  "warmLight": "#ff3048",
+  "coolLight": "#3d7bff",
   "turnstileSiteKey": "",
   "skills": [
-    { "group": "Front end", "items": ["HTML", "CSS", "TypeScript", "React", "Next.js"] },
-    { "group": "Back end", "items": ["Node.js", "Python", "PostgreSQL", "REST APIs"] },
-    { "group": "Tools", "items": ["Git", "Docker", "Playwright", "Figma"] }
+    {
+      "group": "Front end",
+      "items": [
+        "HTML",
+        "CSS",
+        "TypeScript",
+        "React",
+        "Next.js"
+      ]
+    },
+    {
+      "group": "Back end",
+      "items": [
+        "Node.js",
+        "Python",
+        "PostgreSQL",
+        "REST APIs"
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        "Git",
+        "Docker",
+        "Playwright",
+        "Figma"
+      ]
+    }
   ],
   "experience": [
-    { "title": "Web developer", "place": "Company name", "period": "2024 to now", "summary": "What you owned there and one result you can put a number on." },
-    { "title": "Junior developer", "place": "Earlier company", "period": "2022 to 2024", "summary": "What you shipped and what you learned." },
-    { "title": "Degree or course", "place": "School name", "period": "2018 to 2022", "summary": "A project or subject worth mentioning." }
+    {
+      "title": "Web developer",
+      "place": "Company name",
+      "period": "2024 to now",
+      "summary": "What you owned there and one result you can put a number on."
+    },
+    {
+      "title": "Junior developer",
+      "place": "Earlier company",
+      "period": "2022 to 2024",
+      "summary": "What you shipped and what you learned."
+    },
+    {
+      "title": "Degree or course",
+      "place": "School name",
+      "period": "2018 to 2022",
+      "summary": "A project or subject worth mentioning."
+    }
+  ],
+  "shortName": "Rayne",
+  "facts": [
+    "Freelance",
+    "Remote friendly",
+    "Open to projects"
+  ],
+  "timezone": "UTC",
+  "tape": [
+    "Design",
+    "Development",
+    "Interfaces",
+    "Motion",
+    "Accessibility",
+    "Performance"
+  ],
+  "quotes": [
+    "Every system is a web. Pull one thread and watch what moves.",
+    "Small strands, tied well, hold a lot of weight.",
+    "Build it, break it, learn why, build it better.",
+    "Good design is quiet until you need it."
+  ],
+  "services": [
+    {
+      "title": "Design",
+      "icon": "design",
+      "text": "Say what you design and what makes your work yours.",
+      "tags": [
+        "Layout",
+        "Type",
+        "Colour"
+      ]
+    },
+    {
+      "title": "Websites",
+      "icon": "web",
+      "text": "Describe the kind of sites you build and who they are for.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ]
+    },
+    {
+      "title": "Systems",
+      "icon": "agent",
+      "text": "Describe the problem you like solving behind the screen.",
+      "tags": [
+        "APIs",
+        "Databases"
+      ]
+    },
+    {
+      "title": "Experiments",
+      "icon": "robot",
+      "text": "Side projects, prototypes and whatever you are learning now.",
+      "tags": [
+        "Prototypes"
+      ]
+    }
   ]
 }

@@ -2,6 +2,10 @@
 
 A static site. All text, projects, images, resume and the two accent colours are edited in forms.
 
+## Artwork
+
+The portraits in `src/art/` (`portrait.svg`, `pixel.png`) are placeholders: replace them with your own art, or add a photo in the content editor to use it on the front. Icons are by Lorc and Delapouite from [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); keep the footer credit if you keep them.
+
 ## Put it online (once)
 
 1. **GitHub.** Click **Use this template**, then **Create a new repository**, to get your own copy.

@@ -128,64 +128,193 @@
     });
   }
 
-  // Hero shape: a slowly turning wireframe knot, lit by the two theme colours.
-  const canvas = $('.knot');
+  // ---------- web theme ----------
+  const root = document.documentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const moving = () => !reduced.matches && root.dataset.motion !== 'off';
+
+  const motionBtn = $('.motion-btn');
+  const paintMotion = () => { motionBtn.textContent = root.dataset.motion === 'off' ? 'Play motion' : 'Pause motion'; };
+  motionBtn.addEventListener('click', () => {
+    const off = root.dataset.motion !== 'off';
+    root.dataset.motion = off ? 'off' : '';
+    try { localStorage.setItem('motion', off ? 'off' : 'on'); } catch { /* storage blocked */ }
+    paintMotion();
+    dispatchEvent(new Event('motionchange'));
+  });
+  paintMotion();
+
+  // Glass highlight and card tilt follow the pointer
+  document.addEventListener('pointermove', (e) => {
+    const el = e.target.closest?.('.glass');
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    el.style.setProperty('--mx', `${x}px`);
+    el.style.setProperty('--my', `${y}px`);
+    if (el.classList.contains('card') && moving() && e.pointerType === 'mouse') {
+      el.style.setProperty('--ry', `${(x / r.width - 0.5) * 8}deg`);
+      el.style.setProperty('--rx', `${(0.5 - y / r.height) * 8}deg`);
+    }
+  }, { passive: true });
+  $$('.card').forEach((c) => c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); }));
+
+  // Side spiders lower themselves as you scroll
+  const scrolled = () => root.style.setProperty('--scroll', (scrollY / Math.max(1, root.scrollHeight - innerHeight)).toFixed(3));
+  addEventListener('scroll', () => { if (moving()) scrolled(); }, { passive: true });
+
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('seen'); }), { threshold: 0.05 });
+  $$('section').forEach((s) => seen.observe(s));
+
+  // Choose a thread
+  const picks = $$('[data-pick]');
+  const choosePick = (n) => {
+    picks.forEach((p) => p.setAttribute('aria-pressed', p.dataset.pick === n));
+    $$('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== n; });
+  };
+  picks.forEach((p) => p.addEventListener('click', () => choosePick(p.dataset.pick)));
+  if (picks.length) choosePick('0');
+
+  // Clock and calendar in the owner's time zone
+  const clock = $('.clock');
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: clock.dataset.zone, year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+    let drawnDay = '';
+    const tick = () => {
+      const p = Object.fromEntries(fmt.formatToParts(new Date()).map((x) => [x.type, x.value]));
+      $('.digital').textContent = `${p.hour}:${p.minute}:${p.second}`;
+      [['.hh', (p.hour % 12) * 30 + p.minute / 2], ['.mh', p.minute * 6], ['.sh', p.second * 6]]
+        .forEach(([cls, deg]) => $(cls, clock).setAttribute('transform', `rotate(${deg} 50 50)`));
+      const key = `${p.year}-${p.month}-${p.day}`;
+      if (key === drawnDay) return;
+      drawnDay = key;
+      const year = +p.year, month = +p.month - 1, today = +p.day;
+      $('.month').textContent = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(year, month, 1));
+      const lead = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7;
+      const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+      const body = $('.calendar tbody');
+      body.textContent = '';
+      let row;
+      for (let i = 0; i < Math.ceil((lead + days) / 7) * 7; i++) {
+        if (i % 7 === 0) row = body.insertRow();
+        const cell = row.insertCell();
+        const d = i - lead + 1;
+        if (d < 1 || d > days) continue;
+        cell.textContent = d;
+        if (d === today) cell.setAttribute('aria-current', 'date');
+      }
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  // Quote lines
+  const quote = $('.quote');
+  if (quote) {
+    const lines = JSON.parse(quote.dataset.quotes);
+    let i = 0;
+    const next = () => { i = (i + 1) % lines.length; $('blockquote', quote).textContent = lines[i]; };
+    $('button', quote).addEventListener('click', next);
+  }
+
+  // Hero: a spider web that ripples like water. A tiny wave simulation runs over the web's knots.
+  const canvas = $('.web');
   if (canvas) {
     const ctx = canvas.getContext('2d');
-    const still = matchMedia('(prefers-reduced-motion: reduce)');
-    const P = 2, Q = 3, SEG = 140, SIDES = 8;
-    const at = (t) => { const r = 2 + Math.cos(Q * t); return [r * Math.cos(P * t), r * Math.sin(P * t), -Math.sin(Q * t)]; };
-    const unit = (v) => { const n = Math.hypot(...v) || 1; return v.map((x) => x / n); };
-    const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-    const rings = Array.from({ length: SEG }, (_, i) => {
-      const t = (i / SEG) * Math.PI * 2, c = at(t), d = at(t + 0.01);
-      const tangent = unit(d.map((x, k) => x - c[k])), side = unit(cross(tangent, [0, 0, 1])), up = cross(side, tangent);
-      return Array.from({ length: SIDES }, (_, j) => { const a = (j / SIDES) * Math.PI * 2; return c.map((x, k) => x + 0.56 * (Math.cos(a) * side[k] + Math.sin(a) * up[k])); });
-    });
-    let w, h, warm, cool, angle = 0.6, visible = true, frame = 0, previous = 0;
+    const SPOKES = 20, RINGS = 11;
+    const height = new Float32Array(SPOKES * RINGS), speed = new Float32Array(SPOKES * RINGS);
+    const jitter = Array.from({ length: SPOKES }, (_, s) => Math.sin(s * 12.9) * 0.09);
+    let w, h, cx, cy, step, one, two, ink, visible = true, frame = 0, last = 0, drip = 0;
+    const id = (r, s) => r * SPOKES + ((s + SPOKES) % SPOKES);
+    const point = (r, s) => {
+      const k = (s + SPOKES) % SPOKES;
+      const angle = (k / SPOKES) * Math.PI * 2 + jitter[k];
+      const radius = (r + 1) * step * (1 + jitter[(k + r) % SPOKES] * 0.5) + height[id(r, k)];
+      return [cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius];
+    };
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
-      const wide = w >= 1024;
-      const size = Math.min(w, h) / (wide ? 7 : 12);
-      const cx = w * (wide ? 0.72 : 0.84), cy = h * (wide ? 0.46 : 0.07);
-      const points = rings.map((ring) => ring.map(([x, y, z]) => {
-        const x1 = x * Math.cos(angle) + z * Math.sin(angle), z1 = z * Math.cos(angle) - x * Math.sin(angle);
-        const y1 = y * Math.cos(0.5) - z1 * Math.sin(0.5), z2 = y * Math.sin(0.5) + z1 * Math.cos(0.5);
-        const f = 10 / (10 - z2);
-        return [cx + x1 * f * size, cy + y1 * f * size];
-      }));
-      const paint = ctx.createLinearGradient(cx + size * 3, cy - size * 3, cx - size * 3, cy + size * 3);
-      paint.addColorStop(0, warm);
-      paint.addColorStop(1, cool);
-      ctx.strokeStyle = paint;
-      ctx.lineWidth = 1;
-      ctx.globalAlpha = 0.42;
+      ctx.lineWidth = 1.2;
+      ctx.globalAlpha = 0.55;
       ctx.beginPath();
-      points.forEach((ring, i) => {
-        const next = points[(i + 1) % SEG];
-        ring.forEach((p, j) => { ctx.moveTo(...p); ctx.lineTo(...next[j]); ctx.moveTo(...p); ctx.lineTo(...ring[(j + 1) % SIDES]); });
-      });
+      for (let s = 0; s < SPOKES; s++) {
+        ctx.moveTo(cx, cy);
+        for (let r = 0; r < RINGS; r++) ctx.lineTo(...point(r, s));
+      }
+      for (let r = 0; r < RINGS; r++) {
+        for (let s = 0; s < SPOKES; s++) {
+          const a = point(r, s), b = point(r, s + 1);
+          ctx.moveTo(...a);
+          // each strand sags toward the middle
+          ctx.quadraticCurveTo((a[0] + b[0]) / 2 * 0.9 + cx * 0.1, (a[1] + b[1]) / 2 * 0.9 + cy * 0.1, ...b);
+        }
+      }
+      ctx.strokeStyle = one;
       ctx.stroke();
+      ctx.translate(3, 2);
+      ctx.strokeStyle = two;
+      ctx.stroke();
+      ctx.translate(-3, -2);
+      ctx.fillStyle = ink;
+      for (let r = 0; r < RINGS; r++) {
+        for (let s = 0; s < SPOKES; s++) {
+          const lift = Math.abs(height[id(r, s)]);
+          if (lift < 1.5) continue;
+          ctx.globalAlpha = Math.min(0.9, lift / 10);
+          ctx.beginPath();
+          ctx.arc(...point(r, s), Math.min(4, 1 + lift / 5), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+    const wave = () => {
+      for (let r = 0; r < RINGS; r++) {
+        for (let s = 0; s < SPOKES; s++) {
+          const i = id(r, s);
+          const around = (height[id(r, s - 1)] + height[id(r, s + 1)] + height[id(Math.max(0, r - 1), s)] + height[id(Math.min(RINGS - 1, r + 1), s)]) / 4;
+          speed[i] = (speed[i] + (around - height[i]) * 0.35 - height[i] * 0.02) * 0.94;
+        }
+      }
+      for (let i = 0; i < height.length; i++) height[i] += speed[i];
     };
     const size = () => {
       const dpr = Math.min(devicePixelRatio || 1, 2);
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const css = getComputedStyle(document.documentElement);
-      warm = css.getPropertyValue('--warm').trim(); cool = css.getPropertyValue('--cool').trim();
+      const wide = w >= 1024;
+      cx = wide ? w * 0.72 : w * 0.5;
+      cy = wide ? h * 0.42 : h * 0.7;
+      step = Math.max(w, h) / (RINGS * 1.35);
+      const css = getComputedStyle(canvas);
+      one = css.getPropertyValue('--strand-one').trim(); two = css.getPropertyValue('--strand-two').trim(); ink = css.getPropertyValue('--strand-dew').trim();
       draw();
     };
-    // About 20 frames a second, and only while on screen.
     const tick = (now) => {
       frame = 0;
-      if (now - previous > 50) { previous = now; angle += 0.006; draw(); }
+      if (now - last > 32) {
+        last = now;
+        if (now > drip) { drip = now + 1400; speed[id(1 + Math.floor(Math.random() * 6), Math.floor(Math.random() * SPOKES))] += 9; }
+        wave();
+        draw();
+      }
       play();
     };
-    const play = () => { if (!frame && visible && !still.matches) frame = requestAnimationFrame(tick); };
+    const play = () => { if (!frame && visible && moving()) frame = requestAnimationFrame(tick); };
+    canvas.parentElement.addEventListener('pointermove', (e) => {
+      if (!moving()) return;
+      const box = canvas.getBoundingClientRect();
+      const x = e.clientX - box.left - cx, y = e.clientY - box.top - cy;
+      const r = Math.round(Math.hypot(x, y) / step) - 1;
+      const s = Math.round((Math.atan2(y, x) / (Math.PI * 2)) * SPOKES);
+      if (r >= 0 && r < RINGS) speed[id(r, s)] += 1.6;
+    }, { passive: true });
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; play(); }).observe(canvas);
     addEventListener('resize', size);
+    addEventListener('motionchange', play);
     size();
+    document.fonts?.ready.then(size);
     play();
   }
 })();

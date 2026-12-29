@@ -21,7 +21,21 @@ content:
       - { name: github, label: GitHub link, type: string }
       - { name: linkedin, label: LinkedIn link, type: string }
       - { name: resume, label: Resume (PDF), type: file }
-      - { name: featured, label: Featured project (exact title), type: string }
+      - { name: photo, label: Your photo (square works best), type: image }
+      - { name: timezone, label: "Time zone for the clock (like Asia/Karachi)", type: string }
+      - { name: tape, label: Words on the moving tape, type: string, list: true }
+      - { name: quotes, label: Quote lines, type: string, list: true }
+      - name: services
+        label: What I do
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Description, type: text }
+          - { name: icon, label: "Icon: design, store, agent, robot or web", type: string }
+          - { name: tags, label: Tools, type: string, list: true }
+      - { name: shortName, label: "Name after I am", type: string }
+      - { name: facts, label: Three short facts under your portrait, type: string, list: true }
       - name: skills
         label: Skill groups
         type: object
