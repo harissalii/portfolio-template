@@ -131,13 +131,14 @@
   // ---------- web theme ----------
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const moving = () => !reduced.matches && root.dataset.motion !== 'off';
+  // The device setting wins until the visitor asks for motion with the button.
+  const moving = () => root.dataset.motion === 'on' || (!reduced.matches && root.dataset.motion !== 'off');
 
   const motionBtn = $('.motion-btn');
-  const paintMotion = () => { motionBtn.textContent = root.dataset.motion === 'off' ? 'Play motion' : 'Pause motion'; };
+  const paintMotion = () => { motionBtn.textContent = moving() ? 'Pause motion' : 'Play motion'; };
   motionBtn.addEventListener('click', () => {
-    const off = root.dataset.motion !== 'off';
-    root.dataset.motion = off ? 'off' : '';
+    const off = moving();
+    root.dataset.motion = off ? 'off' : 'on';
     try { localStorage.setItem('motion', off ? 'off' : 'on'); } catch { /* storage blocked */ }
     paintMotion();
     dispatchEvent(new Event('motionchange'));

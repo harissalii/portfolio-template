@@ -94,7 +94,7 @@ footer p:last-child { display: flex; gap: var(--s3); }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
   html { scroll-behavior: auto; }
-  * { animation: none !important; transition: none !important; }
+  html:not([data-motion='on']) *, html:not([data-motion='on']) *::before, html:not([data-motion='on']) *::after { animation: none !important; transition: none !important; }
 }
 .contact p a { display: inline-block; padding: 10px 0; }
 /* ---------- web theme ---------- */
@@ -213,7 +213,7 @@ section > h2::after { content: ''; position: absolute; left: 0; bottom: 0; heigh
 @media (min-width: 1280px) { .hanger { display: flex; } }
 html[data-motion='off'] *, html[data-motion='off'] *::before, html[data-motion='off'] *::after { animation-play-state: paused !important; transition: none !important; }
 html[data-motion='off'] .word { animation: none; }
-@media (prefers-reduced-motion: reduce) { .motion-btn { display: none; } .tape .track { translate: none; } }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion='on']) .tape .track { translate: none; } }
 
 /* ---------- red poster front ---------- */
 .hero { --ink: #12060a; background: linear-gradient(115deg, #c4121f 0 62%, #12060a 62% 62.6%, #a80f1b 62.6%); color: #fff; padding-bottom: 0; grid-template-areas: 'text' 'art' 'facts'; row-gap: var(--s2); margin-bottom: 0; }
@@ -339,4 +339,4 @@ footer p.credits { display: block; }
 @keyframes wiggle { from { rotate: -7deg; } to { rotate: 7deg; } }
 @media (max-width: 767px) { .dropper.d1, .dropper.d2 { display: none; } .dropper .thread { animation-name: lower-small; } .life .corner { width: 160px; } }
 @keyframes lower-small { 0%, 100% { height: 24px; } 50% { height: 72px; } }
-@media (prefers-reduced-motion: reduce) { .crawler { display: none; } }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion='on']) .crawler { display: none; } }

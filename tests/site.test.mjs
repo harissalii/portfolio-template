@@ -225,3 +225,16 @@ test('spiders and letters move, and Pause motion stops them', async () => {
   assert.equal(await state(), 'paused');
   await page.close();
 });
+
+test('with reduced motion the page stays still until the visitor presses Play', async () => {
+  const page = await open();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  const letter = page.locator('.hero h1 .ch').first();
+  assert.equal(await letter.evaluate((el) => getComputedStyle(el).animationName), 'none');
+  assert.equal(await page.locator('.crawler.c1').isVisible(), false);
+  await page.getByRole('button', { name: 'Play motion' }).click();
+  assert.equal(await letter.evaluate((el) => getComputedStyle(el).animationName), 'hop');
+  assert.equal(await page.locator('.crawler.c1').isVisible(), true);
+  await page.close();
+});
