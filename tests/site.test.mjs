@@ -203,12 +203,25 @@ test('quotes can be stepped through and motion can be paused', async () => {
 
 test('front introduces the owner, and threads can be chosen', async () => {
   const page = await open();
-  assert.match(await page.locator('h1').textContent(), /I am\s+\S+/);
+  assert.match(await page.locator('h1').getAttribute('aria-label'), /I am\s+\S+/);
   assert.equal(await page.locator('.hero .card, .feature').count(), 0, 'no project card on the front');
   assert.equal(await page.locator('.socials a[href^="mailto:"]').count(), 1);
   assert.equal(await page.locator('.panel:visible').count(), 1);
   await page.getByRole('button', { name: 'Experiments' }).click();
   assert.equal(await page.locator('.panel:visible h3').textContent(), 'Experiments');
   for (const file of ['portrait.svg', 'pixel.png']) assert.equal((await page.request.get(`${base}/art/${file}`)).status(), 200, file);
+  await page.close();
+});
+
+test('spiders and letters move, and Pause motion stops them', async () => {
+  const page = await open();
+  const where = () => page.locator('.crawler.c1').boundingBox();
+  const state = () => page.locator('.hero h1 .ch').first().evaluate((el) => getComputedStyle(el).animationPlayState);
+  const before = await where();
+  await page.waitForTimeout(600);
+  assert.notEqual((await where()).x, before.x);
+  assert.equal(await state(), 'running');
+  await page.getByRole('button', { name: 'Pause motion' }).click();
+  assert.equal(await state(), 'paused');
   await page.close();
 });

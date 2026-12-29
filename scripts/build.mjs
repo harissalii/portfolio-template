@@ -77,6 +77,10 @@ const spider = '<svg viewBox="0 0 48 48" aria-hidden="true"><path class="legs" d
 const hanger = (cls) => `<div class="hanger ${cls}" aria-hidden="true"><span class="thread"></span>${spider}</div>`;
 const decor = `<div class="decor">${cornerWeb('tl')}${cornerWeb('tr')}${hanger('left')}${hanger('right')}</div>`;
 
+const life = `<div class="life" aria-hidden="true">${cornerWeb('tl')}${cornerWeb('tr')}${[1, 2, 3].map((n) => `<div class="dropper d${n}"><span class="thread"></span>${spider}</div>`).join('')}${[1, 2].map((n) => `<div class="crawler c${n}">${spider}</div>`).join('')}</div>`;
+// One span per letter so each can move; screen readers get the heading's label instead.
+const letters = (text) => [...String(text)].map((c) => (c === ' ' ? ' ' : `<span class="ch" aria-hidden="true">${esc(c)}</span>`)).join('');
+
 let resume = '';
 if (site.resume) {
   try { await cp(uploadPath(site.resume), path.join(out, 'uploads', path.basename(site.resume))); resume = `/uploads/${encodeURIComponent(path.basename(site.resume))}`; }
@@ -143,9 +147,10 @@ const art = photo || '/art/portrait.svg';
 const home = `
 <section class="hero" aria-labelledby="name">
 <canvas class="web" aria-hidden="true"></canvas>
+${life}
 <img class="hang" src="/art/hanging.svg" width="512" height="512" alt="">
 <p class="socials">${link(site.github, 'GitHub', '', 'github')}${link(site.linkedin, 'LinkedIn', '', 'linkedin')}${site.email ? `<a href="mailto:${esc(site.email)}">Email</a>` : ''}</p>
-<div class="hero-text"><h1 id="name"><span class="word">I am</span> <span class="word">${esc(site.shortName || site.name)}</span></h1><p class="role">${esc(site.role)}</p>
+<div class="hero-text"><h1 id="name" aria-label="I am ${esc(site.shortName || site.name)}"><span class="word">${letters('I am')}</span> <span class="word">${letters(site.shortName || site.name)}</span></h1><p class="role">${esc(site.role)}</p>
 <p class="actions"><a class="btn" href="#contact">Get in touch</a>${resume ? `<a class="btn ghost" href="${resume}" data-track="resume">Resume</a>` : ''}</p></div>
 <div class="shape" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="art${photo ? ' photo' : ''}"><img src="${art}" width="${photo ? 640 : 1000}" height="${photo ? 640 : 1180}" alt="${photo ? `Portrait of ${esc(site.name)}` : 'Placeholder illustration of a person with spiky black hair and headphones'}" fetchpriority="high"></div>

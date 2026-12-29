@@ -302,3 +302,41 @@ footer p.credits { display: block; }
   .about { grid-template-columns: 288px 1fr; column-gap: var(--s6); }
   .about > h2 { grid-column: 2; }
 }
+
+/* ---------- living front: spiders, webs, letters ---------- */
+.life { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.life .corner { top: 0; width: min(40vw, 288px); stroke: #fff; opacity: .4; transform-origin: 0 0; animation: breathe 7s ease-in-out infinite; }
+.life .corner.tr { transform-origin: 50% 0; animation: breathe-right 9s ease-in-out infinite; }
+.life svg ellipse, .life svg circle { fill: #12060a; }
+.life .legs { stroke: #12060a; }
+.dropper { position: absolute; top: 0; display: flex; flex-direction: column; align-items: center; transform-origin: top center; animation: swing 4s ease-in-out infinite; }
+.dropper .thread { width: 1px; height: 64px; background: rgba(255, 255, 255, .7); animation: lower 6s ease-in-out infinite; }
+.dropper svg { width: 40px; margin-top: -8px; }
+.dropper.d1 { left: 4%; }
+.dropper.d2 { left: 44%; animation-delay: -1.5s; }
+.dropper.d2 .thread { animation-duration: 9s; animation-delay: -4s; }
+.dropper.d3 { right: 3%; animation-delay: -2.5s; }
+.dropper.d3 .thread { animation-duration: 7s; animation-delay: -2s; }
+.dropper.d3 svg { width: 56px; }
+.crawler { position: absolute; left: 0; width: 32px; animation: crawl 22s linear infinite; }
+.crawler svg { display: block; width: 100%; animation: wiggle .3s ease-in-out infinite alternate; }
+.crawler.c1 { top: 82%; }
+.crawler.c2 { top: 9%; width: 24px; animation: crawl-back 31s linear -9s infinite; }
+.hang { display: none; }
+.hero h1 .ch { display: inline-block; animation: hop 3.6s ease-in-out infinite; }
+.hero h1 .ch:nth-child(2n) { animation-delay: .12s; }
+.hero h1 .ch:nth-child(3n) { animation-delay: .24s; }
+.hero h1 .ch:nth-child(4n) { animation-delay: .36s; }
+.hero h1 .ch:nth-child(5n) { animation-delay: .48s; }
+.hero .role { animation: tilt 4s ease-in-out infinite; }
+@keyframes hop { 0%, 70%, 100% { translate: 0 0; rotate: 0deg; } 80% { translate: 0 -12px; rotate: -4deg; } 90% { translate: 0 2px; rotate: 1deg; } }
+@keyframes tilt { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+@keyframes lower { 0%, 100% { height: 48px; } 50% { height: 224px; } }
+@keyframes breathe { 0%, 100% { scale: 1; rotate: 0deg; } 50% { scale: 1.12; rotate: 3deg; } }
+@keyframes breathe-right { 0%, 100% { transform: scaleX(-1) scale(1); } 50% { transform: scaleX(-1) scale(1.12) rotate(3deg); } }
+@keyframes crawl { from { translate: -48px 0; rotate: 90deg; } 50% { translate: 50vw -24px; rotate: 82deg; } to { translate: calc(100vw + 48px) 0; rotate: 90deg; } }
+@keyframes crawl-back { from { translate: calc(100vw + 48px) 0; rotate: -90deg; } 50% { translate: 50vw 24px; rotate: -100deg; } to { translate: -48px 0; rotate: -90deg; } }
+@keyframes wiggle { from { rotate: -7deg; } to { rotate: 7deg; } }
+@media (max-width: 767px) { .dropper.d1, .dropper.d2 { display: none; } .dropper .thread { animation-name: lower-small; } .life .corner { width: 160px; } }
+@keyframes lower-small { 0%, 100% { height: 24px; } 50% { height: 72px; } }
+@media (prefers-reduced-motion: reduce) { .crawler { display: none; } }
