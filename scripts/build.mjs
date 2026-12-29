@@ -121,7 +121,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 ${decor}
 ${nav(home)}
 <main id="main">${body}</main>
-<footer><p>${esc(site.name)}, ${esc(site.location || '')}</p><p class="credits">Icons: Lorc and Delapouite, <a href="https://game-icons.net" ${ext}>game-icons.net</a> (<a href="https://creativecommons.org/licenses/by/3.0/" ${ext}>CC BY 3.0</a>).</p><p>${link(site.github, 'GitHub', '', 'github')}${link(site.linkedin, 'LinkedIn', '', 'linkedin')}</p></footer>
+<footer><p>${esc(site.name)}, ${esc(site.location || '')}</p><p class="credits">Icons: Lorc and Delapouite, <a href="https://game-icons.net" ${ext}>game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/" ${ext}>CC BY 3.0</a></p><p>${link(site.github, 'GitHub', '', 'github')}${link(site.linkedin, 'LinkedIn', '', 'linkedin')}</p></footer>
 <div class="toast" role="alert" hidden><p></p><button type="button">Try again</button></div>
 </body></html>`;
 
