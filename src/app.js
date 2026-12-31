@@ -23,11 +23,15 @@
 
   // Theme
   const theme = $('.theme-btn');
-  const paintTheme = () => { theme.textContent = document.documentElement.dataset.theme === 'light' ? 'Dark mode' : 'Light mode'; };
+  // Three looks: red (default), red with blue, and pink with white. The button names the next one.
+  const looks = ['', 'spidey', 'white'];
+  const names = ['Red theme', 'Blue theme', 'Pink theme'];
+  const nextLook = () => (looks.indexOf(document.documentElement.dataset.theme || '') + 1) % looks.length;
+  const paintTheme = () => { theme.textContent = names[nextLook()]; };
   theme.addEventListener('click', () => {
-    const light = document.documentElement.dataset.theme !== 'light';
-    document.documentElement.dataset.theme = light ? 'light' : '';
-    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch { /* storage blocked */ }
+    const look = looks[nextLook()];
+    document.documentElement.dataset.theme = look;
+    try { localStorage.setItem('theme', look || 'red'); } catch { /* storage blocked */ }
     paintTheme();
     dispatchEvent(new Event('resize'));
   });

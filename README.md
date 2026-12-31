@@ -4,7 +4,7 @@ A static site. All text, projects, images, resume and the two accent colours are
 
 ## Artwork
 
-The portraits in `src/art/` (`portrait.svg`, `pixel.png`) are placeholders: replace them with your own art, or add a photo in the content editor to use it on the front. Icons are by Lorc and Delapouite from [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); keep the footer credit if you keep them.
+Replace the portraits in `src/art/` (`portrait.jpg`, `about.jpg`) with your own before you publish, or add a photo in the content editor to use it on the front. They are here to show the layout and are not free to reuse. Icons are by Lorc and Delapouite from [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); keep the footer credit if you keep them.
 
 ## Put it online (once)
 

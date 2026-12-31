@@ -34,6 +34,8 @@ content:
           - { name: text, label: Description, type: text }
           - { name: icon, label: "Icon: design, store, agent, robot or web", type: string }
           - { name: tags, label: Tools, type: string, list: true }
+      - { name: clockLabel, label: Clock title, type: string }
+      - { name: clockNote, label: Line under the clock, type: string }
       - { name: shortName, label: "Name after I am", type: string }
       - { name: facts, label: Three short facts under your portrait, type: string, list: true }
       - name: skills

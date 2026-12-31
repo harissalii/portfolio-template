@@ -102,7 +102,7 @@ const nav = (home) => `<header class="bar"><a class="brand" href="/">${esc(site.
 <nav id="menu" aria-label="Main">
 <a href="${home}#work">Work</a><a href="${home}#about">About</a>${site.experience?.length ? `<a href="${home}#experience">Experience</a>` : ''}<a href="${home}#contact">Contact</a>
 ${resume ? `<a href="${resume}" data-track="resume">Resume</a>` : ''}
-<button class="theme-btn" type="button">Light mode</button><button class="motion-btn" type="button">Pause motion</button></nav></header>`;
+<button class="theme-btn" type="button">Blue theme</button><button class="motion-btn" type="button">Pause motion</button></nav></header>`;
 
 const page = ({ url, title, description, body, home = '/', image = '/og.png', noindex = false }) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -142,7 +142,7 @@ const threadId = projects.length ? 'do' : 'work';
 const threads = services.length ? `<section id="${threadId}" class="select" aria-labelledby="do-h"><h2 id="do-h">Choose a thread</h2>
 <div class="select-box"><div class="picks" role="group" aria-label="What I do">${services.map((x, i) => `<button type="button" aria-pressed="${i === 0}" data-pick="${i}">${icon(x.icon)}<span>${esc(x.title)}</span></button>`).join('')}</div>
 <div class="panels">${services.map((x, i) => `<article class="panel" data-panel="${i}">${icon(x.icon, 'big')}<div><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${tags(list(x.tags))}</div></article>`).join('')}</div></div></section>` : '';
-const art = photo || '/art/portrait.svg';
+const art = photo || '/art/portrait.jpg';
 
 const home = `
 <section class="hero" aria-labelledby="name">
@@ -153,10 +153,10 @@ ${life}
 <div class="hero-text"><h1 id="name" aria-label="I am ${esc(site.shortName || site.name)}"><span class="word">${letters('I am')}</span> <span class="word">${letters(site.shortName || site.name)}</span></h1><p class="role">${esc(site.role)}</p>
 <p class="actions"><a class="btn" href="#contact">Get in touch</a>${resume ? `<a class="btn ghost" href="${resume}" data-track="resume">Resume</a>` : ''}</p></div>
 <div class="shape" aria-hidden="true"><span></span><span></span><span></span></div>
-<div class="art${photo ? ' photo' : ''}"><img src="${art}" width="${photo ? 640 : 1000}" height="${photo ? 640 : 1180}" alt="${photo ? `Portrait of ${esc(site.name)}` : 'Placeholder illustration of a person with spiky black hair and headphones'}" fetchpriority="high"></div>
+<div class="art${photo ? ' photo' : ''}"><img src="${art}" width="${photo ? 640 : 720}" height="${photo ? 640 : 720}" alt="${photo ? `Portrait of ${esc(site.name)}` : 'Illustration of a figure with messy black hair, a brown jacket, red tie and a rose'}" fetchpriority="high"></div>
 <ul class="facts">${list(site.facts).map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
 </section>
-<section id="about" class="about" aria-labelledby="about-h"><img class="pixel" src="/art/pixel.png" width="672" height="672" alt="Placeholder pixel art portrait" loading="lazy"><h2 id="about-h"><span>Designer</span> <span>&amp; Developer</span></h2>${site.about ? `<div class="prose">${paragraphs(site.about)}</div>` : ''}</section>
+<section id="about" class="about" aria-labelledby="about-h"><img class="avatar" src="/art/about.jpg" width="576" height="576" alt="Illustration of a figure with messy black hair, red eyes, a white shirt and a black vest" loading="lazy"><h2 id="about-h"><span>Designer</span> <span>&amp; Developer</span></h2>${site.about ? `<div class="prose">${paragraphs(site.about)}</div>` : ''}</section>
 ${tapeWords.length ? `<div class="tapes">${tapeRow('one', tapeWords)}${quotes.length ? tapeRow('two', quotes) : ''}</div>` : ''}
 ${threads}
 ${projects.length ? `<section id="work" aria-labelledby="work-h"><h2 id="work-h">Work</h2>
@@ -170,10 +170,8 @@ ${allSkills.length ? `<section class="skillweb" aria-labelledby="skills-h"><h2 i
 <div class="orbit">${[allSkills.slice(0, 7), allSkills.slice(7)].map((ring, i) => `<ul class="orbit-ring r${i + 1}">${ring.map((t) => `<li><span>${esc(t)}</span></li>`).join('')}</ul>`).join('')}<div class="core" aria-hidden="true">${spider}</div></div>
 <dl class="skills">${list(site.skills).map((g) => `<div class="glass"><dt>${esc(g.group)}</dt><dd>${tags(list(g.items))}</dd></div>`).join('')}</dl></section>` : ''}
 <section class="now" aria-label="Local time and notes">
-<div class="clock glass" data-zone="${esc(timezone)}"><h2>${esc((site.location || '').split(',')[0] || 'Local')} time</h2>
-<svg class="dial" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="${[...Array(12)].map((_, i) => { const a = (i * Math.PI) / 6; return `M${(50 + 40 * Math.sin(a)).toFixed(1)} ${(50 - 40 * Math.cos(a)).toFixed(1)}L${(50 + 45 * Math.sin(a)).toFixed(1)} ${(50 - 45 * Math.cos(a)).toFixed(1)}`; }).join('')}"/><line class="hh" x1="50" y1="50" x2="50" y2="26"/><line class="mh" x1="50" y1="50" x2="50" y2="14"/><line class="sh" x1="50" y1="56" x2="50" y2="10"/></svg>
-<p class="digital">--:--:--</p></div>
-<div class="calendar glass"><h2 class="month">Calendar</h2><table><thead><tr>${['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => `<th scope="col">${d}</th>`).join('')}</tr></thead><tbody></tbody></table></div>
+<div class="when glass"><div class="clock" data-zone="${esc(timezone)}"><svg class="dial" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><path d="${[...Array(12)].map((_, i) => { const a = (i * Math.PI) / 6; return `M${(50 + 40 * Math.sin(a)).toFixed(1)} ${(50 - 40 * Math.cos(a)).toFixed(1)}L${(50 + 45 * Math.sin(a)).toFixed(1)} ${(50 - 45 * Math.cos(a)).toFixed(1)}`; }).join('')}"/><line class="hh" x1="50" y1="50" x2="50" y2="26"/><line class="mh" x1="50" y1="50" x2="50" y2="14"/><line class="sh" x1="50" y1="56" x2="50" y2="10"/></svg><div><h2>${esc(site.clockLabel || `${(site.location || '').split(',')[0] || 'Local'} time`)}</h2><p class="digital">--:--:--</p><p class="zone">${esc(site.clockNote || timezone)}</p></div></div>
+<div class="calendar"><h2 class="month">Calendar</h2><table><thead><tr>${['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => `<th scope="col">${d}</th>`).join('')}</tr></thead><tbody></tbody></table></div></div>
 ${quotes.length ? `<figure class="quote glass" data-quotes="${esc(JSON.stringify(quotes))}">${spider}<blockquote>${esc(quotes[0])}</blockquote><button type="button" class="btn ghost">Next line</button></figure>` : ''}
 </section>
 ${site.experience?.length ? `<section id="experience" aria-labelledby="exp-h"><h2 id="exp-h">Experience</h2><ol class="timeline">${site.experience.map((e) => `<li><p class="period">${esc(e.period)}</p><div><h3>${esc(e.title)}, ${esc(e.place)}</h3><p>${esc(e.summary)}</p></div></li>`).join('')}</ol></section>` : ''}

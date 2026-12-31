@@ -177,9 +177,8 @@ test('security headers are sent', async () => {
 test('clock and calendar show the owner\'s time zone and today', async () => {
   const page = await open();
   const now = new Date();
-  const zone = JSON.parse(await readFile(new URL('../content/site.json', import.meta.url), 'utf8')).timezone;
-  const day = new Intl.DateTimeFormat('en-GB', { timeZone: zone, day: 'numeric' }).format(now);
-  const hour = new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', hourCycle: 'h23' }).format(now);
+  const day = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', day: 'numeric' }).format(now);
+  const hour = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', hourCycle: 'h23' }).format(now);
   assert.match(await page.locator('.digital').textContent(), new RegExp(`^${hour}:\\d\\d:\\d\\d$`));
   assert.equal(await page.locator('.calendar [aria-current="date"]').textContent(), day);
   await page.close();
@@ -203,13 +202,13 @@ test('quotes can be stepped through and motion can be paused', async () => {
 
 test('front introduces the owner, and threads can be chosen', async () => {
   const page = await open();
-  assert.match(await page.locator('h1').getAttribute('aria-label'), /I am\s+\S+/);
+  assert.match(await page.locator('h1').getAttribute('aria-label'), /I am\s+Rayne/);
   assert.equal(await page.locator('.hero .card, .feature').count(), 0, 'no project card on the front');
   assert.equal(await page.locator('.socials a[href^="mailto:"]').count(), 1);
   assert.equal(await page.locator('.panel:visible').count(), 1);
-  await page.getByRole('button', { name: 'Experiments' }).click();
-  assert.equal(await page.locator('.panel:visible h3').textContent(), 'Experiments');
-  for (const file of ['portrait.svg', 'pixel.png']) assert.equal((await page.request.get(`${base}/art/${file}`)).status(), 200, file);
+  await page.getByRole('button', { name: 'Automation' }).click();
+  assert.equal(await page.locator('.panel:visible h3').textContent(), 'Automation');
+  for (const file of ['portrait.jpg', 'about.jpg']) assert.equal((await page.request.get(`${base}/art/${file}`)).status(), 200, file);
   await page.close();
 });
 
@@ -236,5 +235,23 @@ test('with reduced motion the page stays still until the visitor presses Play', 
   await page.getByRole('button', { name: 'Play motion' }).click();
   assert.equal(await letter.evaluate((el) => getComputedStyle(el).animationName), 'hop');
   assert.equal(await page.locator('.crawler.c1').isVisible(), true);
+  await page.close();
+});
+
+test('the theme button cycles red, red-and-blue and pink, and is remembered', async () => {
+  const page = await open();
+  const theme = () => page.locator('html').getAttribute('data-theme');
+  const hero = () => page.locator('.hero').evaluate((el) => getComputedStyle(el).backgroundImage);
+  const red = await hero();
+  await page.getByRole('button', { name: 'Blue theme' }).click();
+  assert.equal(await theme(), 'spidey');
+  const blue = await hero();
+  assert.notEqual(blue, red);
+  await page.getByRole('button', { name: 'Pink theme' }).click();
+  await page.reload();
+  assert.equal(await theme(), 'white');
+  assert.notEqual(await hero(), blue);
+  await page.getByRole('button', { name: 'Red theme' }).click();
+  assert.equal(await hero(), red);
   await page.close();
 });

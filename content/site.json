@@ -9,7 +9,6 @@
   "github": "https://github.com/your-username",
   "linkedin": "https://www.linkedin.com/in/your-username",
   "resume": "/uploads/resume.pdf",
-  "featured": "Sample: Shop dashboard",
   "siteUrl": "",
   "warmLight": "#ff3048",
   "coolLight": "#3d7bff",
@@ -70,7 +69,7 @@
     "Remote friendly",
     "Open to projects"
   ],
-  "timezone": "UTC",
+  "timezone": "Asia/Karachi",
   "tape": [
     "Design",
     "Development",
@@ -82,8 +81,8 @@
   "quotes": [
     "Every system is a web. Pull one thread and watch what moves.",
     "Small strands, tied well, hold a lot of weight.",
-    "Build it, break it, learn why, build it better.",
-    "Good design is quiet until you need it."
+    "Ship it, watch it, mend it, spin it again.",
+    "Still learning. Every project adds another thread."
   ],
   "services": [
     {
@@ -97,9 +96,9 @@
       ]
     },
     {
-      "title": "Websites",
-      "icon": "web",
-      "text": "Describe the kind of sites you build and who they are for.",
+      "title": "Online stores",
+      "icon": "store",
+      "text": "Describe the shops you build and who they sell to.",
       "tags": [
         "HTML",
         "CSS",
@@ -107,21 +106,23 @@
       ]
     },
     {
-      "title": "Systems",
+      "title": "Agents and APIs",
       "icon": "agent",
-      "text": "Describe the problem you like solving behind the screen.",
+      "text": "Describe the routine work you like taking off people.",
       "tags": [
         "APIs",
         "Databases"
       ]
     },
     {
-      "title": "Experiments",
+      "title": "Automation",
       "icon": "robot",
-      "text": "Side projects, prototypes and whatever you are learning now.",
+      "text": "Describe what you automate, prototype or are learning now.",
       "tags": [
         "Prototypes"
       ]
     }
-  ]
+  ],
+  "clockLabel": "Pakistan Standard Time",
+  "clockNote": "Karachi and Islamabad, UTC+5"
 }
